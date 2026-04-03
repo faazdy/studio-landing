@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONYX — Studio Webcam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="./src/styles/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="cur" id="cur"></div>
+    <div class="cur-ring" id="curRing"></div>
+
+    <!-- ══ NAV ══ -->
+    <nav id="nav">
+        <div class="nav-inner">
+            <!-- Logo -->
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <polygon points="9,1 17,5 17,13 9,17 1,13 1,5" />
+                    <circle cx="9" cy="9" r="2.5" fill="currentColor" stroke="none"/>
+                </svg>
+                ONYX
+            </a>
+
+            <!-- Links desktop -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#nosotros">Quiénes somos</a></li>
+                <li><a href="#instalaciones">Sedes</a></li>
+                <li><a href="#convocatorias">Convocatorias</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+            <!-- CTA -->
+            <a href="#convocatorias" class="nav-cta">Aplicar ahora</a>
+
+            <!-- Hamburger (mobile) -->
+            <button class="nav-burger" id="navBurger" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- Mobile drawer -->
+        <div class="nav-drawer" id="navDrawer">
+            <ul class="nav-drawer-links">
+                <li><a href="#nosotros"      class="nav-drawer-link">Quiénes somos</a></li>
+                <li><a href="#instalaciones" class="nav-drawer-link">Sedes</a></li>
+                <li><a href="#convocatorias" class="nav-drawer-link">Convocatorias</a></li>
+                <li><a href="#contacto"      class="nav-drawer-link">Contacto</a></li>
+            </ul>
+            <a href="#convocatorias" class="nav-drawer-cta">Aplicar ahora</a>
+        </div>
+    </nav>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+        <div class="hero-img-slot">
+            <img src="./src/content/hero.webp" alt="Hero">
+        </div>
+        <div class="hero-center">
+            <!-- PLANTILLA: headline principal -->
+            <h1 class="hero-title">Donde tu presencia<br>se convierte en <span class="important">INGRESO!</span></h1>
+            <!-- PLANTILLA: subtítulo del hero -->
+            <p class="hero-sub">Studios profesionales de webcam con infraestructura de primer nivel, soporte dedicado y
+                total privacidad. Únete a la comunidad de creadores que ya generan ingresos con nosotros.</p>
+            <a href="#convocatorias" class="hero-btn">Ver convocatorias</a>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-mouse-dot"></div>
+            </div>
+            Scroll to explore
+        </div>
+    </section>
+
+    <!-- ══ QUIÉNES SOMOS ══ -->
+    <section class="about" id="nosotros">
+        <div class="img-slot about-img reveal">
+            <img src="./src/content/content.webp" alt="About us">
+        </div>
+        <div class="about-right">
+            <div class="s-tag reveal">
+                <span class="important">Quiénes somos</span>
+            </div>
+            <!-- PLANTILLA: heading de la sección -->
+            <h2 class="section-heading reveal">Más que<br>un <span class="important">studio.</span></h2>
+            <p class="manifesto reveal">
+                <span>Creemos</span> en el trabajo<br>independiente, digno<br>y bien pagado.
+            </p>
+            <!-- PLANTILLA: descripción de la empresa — ajusta año, número de modelos, etc. -->
+            <p class="section-body reveal rd1">Somos una empresa dedicada a crear espacios seguros, profesionales y
+                rentables para creadores de contenido. Desde 2020 hemos acompañado a más de 300 creadores a construir su
+                independencia económica con total discreción.</p>
+            <p class="section-body reveal rd2">Nuestro equipo de soporte está disponible las 24 horas para garantizar
+                que cada sesión sea técnicamente impecable y que tú solo te enfoques en crear.</p>
+            <a href="#contacto" class="link-arrow reveal rd3">
+                Conoce el equipo
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ══ BENEFICIOS ══ -->
+    <section class="benefits" id="beneficios">
+        <div class="benefits-header">
+            <div>
+                <div class="s-tag reveal">Por qué elegirnos</div>
+                <h2 class="section-heading reveal">Lo que<br><span class="important">te ofrecemos</span></h2>
+            </div>
+            <!-- PLANTILLA: texto intro de beneficios -->
+            <p class="section-body reveal rd2">Todo lo que necesitas para comenzar a generar ingresos desde el primer
+                día, sin inversión inicial de tu parte.</p>
+        </div>
+        <div class="benefits-grid reveal">
+
+            <!-- PLANTILLA: cada .benefit-card es un beneficio — edita, elimina o agrega según necesites -->
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                    </svg>
+                </div>
+                <div class="benefit-title">Equipo de última generación</div>
+                <p class="benefit-text">Cámaras 4K, iluminación profesional y audio de estudio. Todo incluido en tu
+                    sesión, sin costos adicionales.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <div class="benefit-title">Privacidad garantizada</div>
+                <p class="benefit-text">Acceso exclusivo durante tu sesión, NDAs disponibles y política estricta de cero
+                    almacenamiento de contenido sensible.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                </div>
+                <!-- PLANTILLA: ajusta horarios reales -->
+                <div class="benefit-title">Horarios flexibles</div>
+                <p class="benefit-text">Disponibilidad 7 días a la semana desde las 8am hasta las 11pm. Reserva con
+                    mínimo 24 horas de anticipación.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                </div>
+                <div class="benefit-title">Soporte dedicado</div>
+                <p class="benefit-text">Un técnico asignado a tu sesión, asistencia en tiempo real y capacitación
+                    inicial gratuita para nuevos modelos.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <line x1="12" y1="1" x2="12" y2="23" />
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                </div>
+                <!-- PLANTILLA: ajusta frecuencia y métodos de pago reales -->
+                <div class="benefit-title">Pagos puntuales</div>
+                <p class="benefit-text">Liquidaciones semanales cada viernes. Transferencia bancaria, Nequi, Daviplata y
+                    efectivo disponibles.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                </div>
+                <div class="benefit-title">Capacitación continua</div>
+                <p class="benefit-text">Talleres mensuales de marketing personal, manejo de plataformas y estrategias
+                    para maximizar tus ingresos.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══ CONVOCATORIAS ══ -->
+    <section class="convocatorias" id="convocatorias">
+        <div class="conv-header">
+            <div>
+                <div class="s-tag reveal">Únete al equipo</div>
+                <h2 class="section-heading reveal"><span class="important">Convocatorias</span><br>abiertas.</h2>
+            </div>
+            <!-- PLANTILLA: texto intro -->
+            <p class="section-body reveal rd2">Buscamos personas apasionadas y responsables. Dos perfiles disponibles,
+                ambos con excelente compensación y ambiente de trabajo profesional.</p>
+        </div>
+        <div class="conv-grid reveal">
+
+            <!-- PLANTILLA: tarjeta de convocatoria — edita título, descripción y requisitos -->
+            <div class="conv-card featured">
+                <div class="conv-badge">Convocatoria abierta</div>
+                <div class="conv-title">Modelos<br>Webcam</div>
+                <p class="conv-desc">Buscamos personas mayores de edad con actitud positiva y disposición para trabajar
+                    en un ambiente profesional y seguro. No se requiere experiencia previa.</p>
+                <ul class="conv-reqs">
+                    <!-- PLANTILLA: ajusta los requisitos reales -->
+                    <li>Mayor de 18 años con documento vigente</li>
+                    <li>Disponibilidad mínima de 4 horas diarias</li>
+                    <li>Actitud positiva y compromiso</li>
+                    <li>No se requiere experiencia previa</li>
+                    <li>Discreción y confidencialidad</li>
+                </ul>
+                <a href="./src/pages/jobs/index.html" class="conv-cta">Aplicar ahora <svg width="12" height="12" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg></a>
+            </div>
+
+            <div class="conv-card">
+                <div class="conv-badge">Convocatoria abierta</div>
+                <div class="conv-title">Monitores<br>de Studio</div>
+                <p class="conv-desc">Personas con conocimientos técnicos básicos para apoyar la operación del studio,
+                    gestionar sesiones y brindar soporte a los modelos.</p>
+                <ul class="conv-reqs">
+                    <li>Conocimientos básicos en computación</li>
+                    <li>Habilidades de comunicación y liderazgo</li>
+                    <li>Disponibilidad en turnos rotativos</li>
+                    <li>Experiencia en atención al cliente (deseable)</li>
+                    <li>Manejo de plataformas digitales</li>
+                </ul>
+                <a href="./src/pages/jobs/index.html" class="conv-cta">Aplicar ahora <svg width="12" height="12" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg></a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══ INSTALACIONES ══ -->
+    <section class="instalaciones" id="instalaciones">
+        <div class="inst-header">
+            <div>
+                <div class="s-tag reveal">Nuestros espacios</div>
+                <h2 class="section-heading reveal">Instalaciones<br>de <span class="important">primer nivel.</span></h2>
+            </div>
+            <p class="section-body reveal rd2">Cada sede está diseñada para maximizar tu comodidad y rendimiento.
+                Espacios privados, climatizados y completamente equipados.</p>
+        </div>
+
+        <!-- PLANTILLA: agrega o elimina tabs según el número de sedes reales -->
+        <div class="sede-tabs reveal">
+            <button class="sede-tab active" onclick="switchSede(this,'sede1')">Sede Norte</button>
+            <button class="sede-tab" onclick="switchSede(this,'sede2')">Sede Centro</button>
+            <button class="sede-tab" onclick="switchSede(this,'sede3')">Sede Sur</button>
+        </div>
+
+        <!-- PLANTILLA SEDE 1: duplica este bloque para cada sede -->
+        <div class="sede-panel active" id="sede1">
+            <div class="sede-info reveal">
+                <div class="sede-address">
+                    <!-- PLANTILLA: datos reales de la sede -->
+                    <strong>Sede Norte</strong>
+                    Calle 00 # 00-00, Barrio Ejemplo<br>
+                    Bogotá, Colombia<br><br>
+                    Lun – Vie: 8:00am – 11:00pm<br>
+                    Sáb – Dom: 9:00am – 10:00pm
+                </div>
+                <div class="sede-features">
+                    <!-- PLANTILLA: características reales de esta sede -->
+                    <span class="sede-tag">8 studios privados</span>
+                    <span class="sede-tag">Estacionamiento</span>
+                    <span class="sede-tag">Zona de descanso</span>
+                    <span class="sede-tag">WiFi 1 Gbps</span>
+                    <span class="sede-tag">Aire acondicionado</span>
+                    <span class="sede-tag">Cafetería</span>
+                    <span class="sede-tag">Seguridad 24h</span>
+                </div>
+            </div>
+            <!-- PLANTILLA: reemplaza .inst-img con imágenes reales de la sede -->
+            <div class="inst-gallery reveal">
+                <div class="inst-img">
+                    <img src="./src/content/content2.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img src="./src/content/content3.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img src="./src/content/content4.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img src="./src/content/content5.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img src="./src/content/content13.webp" alt="Slot principal" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="sede-panel" id="sede2">
+            <div class="sede-info reveal">
+                <div class="sede-address">
+                    <strong>Sede Centro</strong>
+                    Carrera 00 # 00-00, Barrio Ejemplo<br>
+                    Bogotá, Colombia<br><br>
+                    Lun – Vie: 8:00am – 11:00pm<br>
+                    Sáb – Dom: 9:00am – 10:00pm
+                </div>
+                <div class="sede-features">
+                    <span class="sede-tag">6 studios privados</span>
+                    <span class="sede-tag">Transporte público cerca</span>
+                    <span class="sede-tag">Zona VIP</span>
+                    <span class="sede-tag">WiFi 1 Gbps</span>
+                    <span class="sede-tag">Aire acondicionado</span>
+                    <span class="sede-tag">Seguridad 24h</span>
+                </div>
+            </div>
+            <div class="inst-gallery reveal">
+                <div class="inst-img">
+                    <img data-src="./src/content/content.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img data-src="./src/content/content11.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img data-src="./src/content/content6.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img data-src="./src/content/content7.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img data-src="./src/content/content8.webp" alt="Slot principal" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="sede-panel" id="sede3">
+            <div class="sede-info reveal">
+                <div class="sede-address">
+                    <strong>Sede Sur</strong>
+                    Avenida 00 # 00-00, Barrio Ejemplo<br>
+                    Bogotá, Colombia<br><br>
+                    Lun – Vie: 9:00am – 10:00pm<br>
+                    Sáb: 9:00am – 8:00pm
+                </div>
+                <div class="sede-features">
+                    <span class="sede-tag">5 studios privados</span>
+                    <span class="sede-tag">Estacionamiento gratis</span>
+                    <span class="sede-tag">WiFi 1 Gbps</span>
+                    <span class="sede-tag">Aire acondicionado</span>
+                    <span class="sede-tag">Seguridad 24h</span>
+                </div>
+            </div>
+            <div class="inst-gallery reveal">
+                <div class="inst-img">
+                    <img data-src="./src/content/content9.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img data-src="./src/content/content10.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img data-src="./src/content/content11.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img data-src="./src/content/content3.webp" alt="Slot principal" loading="lazy">
+                </div>
+                <div class="inst-img">
+                    <img data-src="./src/content/content12.webp" alt="Slot principal" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ STATS & CITAS DE ARTÍCULOS ══ -->
+    <section class="stats" id="ingresos">
+        <div class="stats-header reveal">
+            <div class="s-tag">Potencial de ingresos</div>
+            <h2 class="section-heading">Lo que dicen<br><span class="important">los números</span></h2>
+        </div>
+
+        <!-- PLANTILLA: ajusta los 3 números con datos reales y sus fuentes -->
+        <div class="stats-grid reveal">
+            <div class="stat-card">
+                <div class="stat-number"><span class="important"><sup>$</sup>3.500</span></div>
+                <div class="stat-label">Ingreso promedio mensual USD</div>
+                <div class="stat-source">Fuente: Estudio de mercado 2024</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number"><span class="important">300<sup>+</sup></span></div>
+                <div class="stat-label">Modelos activos en nuestra red</div>
+                <div class="stat-source">Dato interno · Actualizado 2025</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number"><span class="important">98<sup>%</sup></span></div>
+                <div class="stat-label">Tasa de retención primer año</div>
+                <div class="stat-source">Encuesta de satisfacción interna</div>
+            </div>
+        </div>
+
+        <!-- PLANTILLA: reemplaza las 4 citas con fragmentos reales de artículos -->
+        <div class="quotes-grid reveal">
+            <div class="quote-card">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">El mercado del contenido para adultos en plataformas de webcam mueve más de $2
+                    billones de dólares anuales a nivel global, con un crecimiento sostenido del 15% año a año.</p>
+                <div class="quote-source">Forbes · 2024</div>
+            </div>
+            <div class="quote-card">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">Los creadores de contenido webcam en Latinoamérica reportan ingresos promedio
+                    superiores a 4 salarios mínimos mensuales, con los mejores perfiles superando los $8.000 USD al mes.
+                </p>
+                <div class="quote-source">El Tiempo · Especial Economía Digital 2024</div>
+            </div>
+            <div class="quote-card">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">La independencia económica que ofrece esta industria representa una de las mayores
+                    tasas de satisfacción laboral registradas en el sector de entretenimiento digital.</p>
+                <div class="quote-source">Semana Económica · 2023</div>
+            </div>
+            <div class="quote-card">
+                <div class="quote-mark">"</div>
+                <p class="quote-text">Colombia se posiciona como el tercer país de habla hispana con mayor crecimiento
+                    en la industria del entretenimiento digital para adultos, con un aumento del 40% en los últimos tres
+                    años.</p>
+                <div class="quote-source">Portafolio · Informe Digital 2024</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FAQ ══ -->
+    <section class="faq" id="faq">
+        <div class="s-tag reveal">Preguntas frecuentes</div>
+        <h2 class="section-heading reveal">Todo lo que<br><span class="important">necesitas saber.</span></h2>
+        <div class="faq-layout">
+            <div class="faq-sticky reveal">
+                <p class="section-body" style="margin-bottom:28px;">Resolvemos las dudas más comunes. Si no encuentras
+                    lo que buscas, escríbenos directamente.</p>
+                <a href="#contacto" class="link-arrow">Escríbenos <svg width="14" height="14" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg></a>
+            </div>
+            <div class="faq-list reveal">
+
+                <!-- PLANTILLA: duplica .faq-item para agregar más preguntas -->
+                <div class="faq-item open">
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        <span class="faq-question">¿Necesito tener experiencia previa para aplicar?</span>
+                        <div class="faq-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No se requiere experiencia previa. Brindamos capacitación inicial completa y acompañamiento
+                            continuo. Lo único indispensable es actitud positiva, responsabilidad y ser mayor de 18
+                            años.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        <span class="faq-question">¿Cómo se garantiza mi privacidad?</span>
+                        <div class="faq-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg></div>
+                    </div>
+                    <!-- PLANTILLA: ajusta la política de privacidad real -->
+                    <div class="faq-answer">
+                        <p>Cada studio es completamente privado durante tu sesión. No almacenamos ningún contenido
+                            generado. Ofrecemos NDAs y nunca compartimos información personal con terceros.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        <!-- PLANTILLA: ajusta el nombre del studio -->
+                        <span class="faq-question">¿Cuánto puedo ganar trabajando con ONYX?</span>
+                        <div class="faq-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg></div>
+                    </div>
+                    <!-- PLANTILLA: ajusta rangos de ingresos reales -->
+                    <div class="faq-answer">
+                        <p>Los ingresos dependen de las horas trabajadas y tu constancia. En promedio, los modelos
+                            nuevos generan entre $800 y $1.500 USD mensuales en sus primeros 3 meses. Con experiencia,
+                            el rango típico es de $2.500 a $6.000 USD al mes.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        <span class="faq-question">¿Cuál es el proceso para comenzar?</span>
+                        <div class="faq-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Llena el formulario de contacto o agenda una entrevista en tu sede más cercana. Revisamos tu
+                            perfil, hacemos una entrevista corta, firmas el contrato y recibes capacitación. Todo el
+                            proceso tarda entre 3 y 5 días hábiles.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        <span class="faq-question">¿Qué plataformas usan y cómo funcionan los pagos?</span>
+                        <div class="faq-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg></div>
+                    </div>
+                    <!-- PLANTILLA: ajusta plataformas y porcentajes reales -->
+                    <div class="faq-answer">
+                        <p>Trabajamos con las plataformas líderes del mercado. El porcentaje de comisión varía entre el
+                            50% y el 70% para el modelo. Los pagos se liquidan semanalmente cada viernes mediante
+                            transferencia bancaria, Nequi o Daviplata.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        <span class="faq-question">¿Tengo que trabajar exclusivamente con ONYX?</span>
+                        <div class="faq-icon"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg></div>
+                    </div>
+                    <!-- PLANTILLA: ajusta política de exclusividad real -->
+                    <div class="faq-answer">
+                        <p>No es obligatoria la exclusividad en todos los planes. Tenemos contratos flexibles. Consulta
+                            durante tu entrevista las opciones que mejor se ajusten a tus necesidades.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ SEDES / AGENDAR ══ -->
+    <section class="sedes" id="sedes">
+        <div class="sedes-header">
+            <div>
+                <div class="s-tag reveal">Nuestras ubicaciones</div>
+                <!-- PLANTILLA: ajusta el número de sedes -->
+                <h2 class="section-heading reveal">Encuentra<br>tu <span class="important">sede.</span></h2>
+            </div>
+            <p class="section-body reveal rd2">Tres sedes estratégicamente ubicadas para que siempre tengas una cerca.
+                Cada una con estacionamiento y acceso discreto.</p>
+        </div>
+        <div class="sedes-grid reveal">
+
+            <!-- PLANTILLA: duplica .sede-card para más sedes -->
+            <div class="sede-card">
+                <div class="sede-num"><span class="">01 / SEDE NORTE</span></div>
+                <div class="sede-name"><span class="secundary-important">Norte</span><br>Premium</div>
+                <p class="sede-detail">Nuestra sede más grande. Acceso discreto, estacionamiento privado y zona de
+                    descanso exclusiva para modelos.</p>
+                <div class="sede-specs">
+                    <!-- PLANTILLA: datos reales -->
+                    <span class="sede-spec">8 studios · Capacidad máxima</span>
+                    <span class="sede-spec">Calle 00 # 00-00</span>
+                    <span class="sede-spec">Lun–Dom 8am–11pm</span>
+                </div>
+                <!-- PLANTILLA: reemplaza href con link a Calendly o sistema de agendamiento -->
+                <a href="#contacto" class="sede-btn">Agendar entrevista</a>
+            </div>
+
+            <div class="sede-card">
+                <div class="sede-num">02 / Sede Centro</div>
+                <div class="sede-name"><span class="secundary-important">Centro</span><br>Ejecutivo</div>
+                <p class="sede-detail">Ubicación céntrica con fácil acceso en transporte público. Studios modernos con
+                    la misma calidad que nuestra sede principal.</p>
+                <div class="sede-specs">
+                    <span class="sede-spec">6 studios · Alta demanda</span>
+                    <span class="sede-spec">Carrera 00 # 00-00</span>
+                    <span class="sede-spec">Lun–Dom 8am–11pm</span>
+                </div>
+                <a href="#contacto" class="sede-btn">Agendar entrevista</a>
+            </div>
+
+            <div class="sede-card">
+                <div class="sede-num">03 / Sede Sur</div>
+                <div class="sede-name"><span class="secundary-important">Sur</span><br>Express</div>
+                <p class="sede-detail">La opción ideal para el sur de la ciudad. Estacionamiento gratuito y ambiente
+                    tranquilo. Perfecta para empezar.</p>
+                <div class="sede-specs">
+                    <span class="sede-spec">5 studios · Perfecta para iniciar</span>
+                    <span class="sede-spec">Avenida 00 # 00-00</span>
+                    <span class="sede-spec">Lun–Sáb 9am–10pm</span>
+                </div>
+                <a href="#contacto" class="sede-btn">Agendar entrevista</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══ CONTACTO / FORM & REDES ══ -->
+    <section class="contact" id="contacto">
+        <div class="contact-left reveal">
+            <div>
+                <div class="s-tag">Contáctanos</div>
+                <h2 class="section-heading"><span class="important">Hablemos</span><br>hoy.</h2>
+            </div>
+            <div class="contact-info">
+                <!-- PLANTILLA: reemplaza con datos reales -->
+                <div class="contact-item">
+                    <span class="contact-label important">WhatsApp</span>
+                    <a href="https://wa.me/573000000000" class="contact-value">+57 300 000 00 00</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label important">Email</span>
+                    <a href="mailto:info@onyxstudio.com" class="contact-value">info@onyxstudio.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label important">Horario de atención</span>
+                    <span class="contact-value">Lun – Sáb · 9:00am – 7:00pm</span>
+                </div>
+            </div>
+            <div>
+                <div class="s-tag" style="margin-bottom:16px;">Síguenos</div>
+                <!-- PLANTILLA: reemplaza href con links reales a redes sociales -->
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                        Instagram
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.78a4.85 4.85 0 01-1.01-.09z" />
+                        </svg>
+                        TikTok
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        WhatsApp
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                        YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORMULARIO — PLANTILLA: conecta a Formspree, Netlify Forms u otro servicio -->
+        <div class="contact-form reveal rd1">
+            <div class="s-tag" style="margin-bottom:32px;">Envíanos un mensaje</div>
+            <form action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label class="form-label">Nombre *</label>
+                        <input type="text" name="nombre" class="form-input" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label">Edad *</label>
+                        <input type="number" name="edad" class="form-input" placeholder="Tu edad" min="18" required>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">WhatsApp / Teléfono *</label>
+                    <input type="tel" name="telefono" class="form-input" placeholder="+57 300 000 00 00" required>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Perfil de interés *</label>
+                    <select name="perfil" class="form-select" required>
+                        <option value="" disabled selected>Selecciona un perfil</option>
+                        <!-- PLANTILLA: ajusta opciones según convocatorias activas -->
+                        <option value="modelo">Modelo Webcam</option>
+                        <option value="monitor">Monitor de Studio</option>
+                        <option value="otro">Otro / Consulta general</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Sede de preferencia</label>
+                    <select name="sede" class="form-select">
+                        <option value="" disabled selected>Selecciona una sede</option>
+                        <!-- PLANTILLA: nombres reales de las sedes -->
+                        <option value="norte">Sede Norte</option>
+                        <option value="centro">Sede Centro</option>
+                        <option value="sur">Sede Sur</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Mensaje (opcional)</label>
+                    <textarea name="mensaje" class="form-textarea"
+                        placeholder="Cuéntanos algo sobre ti o tu consulta..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">Enviar mensaje →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ══ CTA ══ -->
+    <section class="cta">
+        <div class="cta-bg-text">ONYX</div> <!-- PLANTILLA: nombre del studio -->
+        <p class="cta-tag">¿Lista para dar el paso?</p>
+        <h2 class="cta-heading">
+            Tu <span class="important">independencia</span>
+            <em>empieza hoy.</em>
+        </h2>
+        <div class="cta-btns">
+            <a href="#contacto" class="btn-white">Aplicar ahora</a>
+            <!-- PLANTILLA: link a WhatsApp real -->
+            <a href="https://wa.me/573000000000" class="btn-ghost-w">Hablar por WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer>
+        <a href="#" class="footer-logo">ONYX</a> <!-- PLANTILLA: nombre del studio -->
+        <!-- PLANTILLA: año y nombre legal -->
+        <p class="footer-copy">© 2026 Onyx Studio S.A.S. Todos los derechos reservados.</p>
+        <ul class="footer-links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">WhatsApp</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+        </ul>
+    </footer>
+
+    <script src="./src/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplica Ahora — ONYX Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<style>
+/* ─────────────────────────────────────────
+   VARIABLES & RESET
+───────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:          #F2F1EF;
+  --bg-dark:     #ECEAE7;
+  --black:       #111110;
+  --gray:        #6B6B67;
+  --gray-light:  #C8C7C3;
+  --white:       #FAFAF8;
+  --main-color:  #c9184a;
+  --main-color2: #7e0b2c;
+  --error:       #e53e3e;
+  --success:     #38a169;
+
+  --scale: 1.12;
+  --fs-hero-min:    calc(36px * var(--scale));
+  --fs-hero-max:    calc(64px * var(--scale));
+  --fs-heading-min: calc(28px * var(--scale));
+  --fs-heading-max: calc(48px * var(--scale));
+  --fs-body:        calc(15px * var(--scale));
+  --fs-body-sm:     calc(14px * var(--scale));
+  --fs-body-xs:     calc(13px * var(--scale));
+  --fs-nav:         calc(12px * var(--scale));
+  --fs-tag:         calc(10px * var(--scale));
+  --fs-label:       calc(11px * var(--scale));
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--black);
+  font-family: 'Familjen Grotesk', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+span.important { color: var(--main-color); }
+
+/* ─────────────────────────────────────────
+   CURSOR
+───────────────────────────────────────── */
+.cur {
+  position:fixed; width:8px; height:8px;
+  background:var(--main-color); border-radius:50%;
+  pointer-events:none; z-index:9999;
+  transform:translate(-50%,-50%);
+}
+.cur-ring {
+  position:fixed; width:32px; height:32px;
+  border:1px solid var(--main-color); border-radius:50%;
+  pointer-events:none; z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .35s, height .35s;
+}
+body.hovered .cur  { width:12px; height:12px; }
+body.hovered .cur-ring { width:52px; height:52px; }
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center;
+  padding:22px 48px;
+  background:transparent;
+  transition:background .4s, border-color .4s;
+  justify-content: space-between;
+}
+nav.scrolled {
+  background:rgba(242,241,239,0.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--gray-light);
+  box-shadow:0 2px 24px rgba(0,0,0,.06);
+}
+.nav-logo {
+  font-weight:700; font-size:var(--fs-nav); letter-spacing:3px;
+  text-transform:uppercase; text-decoration:none;
+  color:var(--black); display:flex; align-items:center; gap:8px;
+}
+.nav-logo svg { width:18px; height:18px; opacity:.85; stroke:var(--black); }
+.nav-back {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:var(--fs-label); letter-spacing:2px; text-transform:uppercase;
+  color:var(--gray); text-decoration:none; font-weight:500;
+  transition:color .25s, gap .3s;
+}
+.nav-back:hover { color:var(--black); gap:4px; }
+.nav-back svg { transition:transform .25s; }
+.nav-back:hover svg { transform:translateX(-3px); }
+
+/* ─────────────────────────────────────────
+   HERO / PAGE HEADER
+───────────────────────────────────────── */
+.page-hero {
+  padding: 160px 48px 80px;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(201,24,74,.12) 0%, transparent 60%);
+}
+.page-hero-inner {
+  max-width: 1100px;
+  position: relative; z-index: 1;
+}
+.s-tag {
+  display:flex; align-items:center; gap:10px;
+  font-size:var(--fs-tag); letter-spacing:3px; text-transform:uppercase;
+  color:rgba(250,250,248,.35); margin-bottom:24px;
+}
+.s-tag::before { content:'●'; font-size:7px; color:var(--main-color); }
+.page-title {
+  font-family:'Libre Baskerville',serif; font-weight:400;
+  font-size:clamp(var(--fs-hero-min),6vw,var(--fs-hero-max));
+  line-height:1.1; letter-spacing:-.5px;
+  color:var(--white); margin-bottom:28px;
+}
+.page-title em { font-style:italic; color:rgba(250,250,248,.45); display:block; }
+.page-subtitle {
+  font-size:var(--fs-body); line-height:1.8;
+  color:rgba(250,250,248,.5); max-width:520px;
+}
+
+/* Badges de perfil */
+.hero-badges {
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:40px;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid rgba(255,255,255,.12); padding:10px 20px;
+  border-radius:100px;
+  font-size:var(--fs-label); letter-spacing:1px; text-transform:uppercase;
+  color:rgba(255,255,255,.6); background:rgba(255,255,255,.04);
+  transition:border-color .25s, color .25s;
+}
+.hero-badge.active, .hero-badge:hover { border-color:var(--main-color); color:var(--white); }
+.hero-badge::before { content:'●'; font-size:6px; color:var(--main-color); opacity:.6; }
+.hero-badge.active::before { opacity:1; }
+
+/* ─────────────────────────────────────────
+   LAYOUT PRINCIPAL
+───────────────────────────────────────── */
+.jobs-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0;
+  align-items: start;
+  min-height: 60vh;
+}
+
+/* ─────────────────────────────────────────
+   SIDEBAR INFO
+───────────────────────────────────────── */
+.sidebar {
+  background: var(--white);
+  padding: 64px 48px;
+  border-right: 1px solid var(--gray-light);
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+}
+
+.sidebar-section { margin-bottom: 48px; }
+.sidebar-section:last-child { margin-bottom: 0; }
+
+.sidebar-title {
+  font-size: var(--fs-tag); letter-spacing:3px; text-transform:uppercase;
+  color:var(--gray); margin-bottom:20px;
+  display:flex; align-items:center; gap:8px;
+}
+.sidebar-title::before { content:''; width:16px; height:1px; background:var(--gray); }
+
+.info-list { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.info-item {
+  display:flex; align-items:flex-start; gap:12px;
+  font-size:var(--fs-body-sm); color:var(--gray); line-height:1.6;
+}
+.info-item strong { color:var(--black); font-weight:600; display:block; font-size:var(--fs-body-xs); letter-spacing:.5px; }
+.info-dot { width:6px; height:6px; border-radius:50%; background:var(--main-color); flex-shrink:0; margin-top:6px; }
+
+.req-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.req-item {
+  font-size:var(--fs-body-xs); color:var(--gray); line-height:1.7;
+  display:flex; align-items:flex-start; gap:10px;
+}
+.req-item::before { content:''; width:12px; height:1px; background:var(--gray-light); flex-shrink:0; margin-top:10px; }
+
+.sidebar-note {
+  background:var(--bg); padding:20px; border-left:2px solid var(--main-color);
+  font-size:var(--fs-body-xs); line-height:1.75; color:var(--gray);
+}
+.sidebar-note strong { color:var(--black); display:block; margin-bottom:4px; font-size:var(--fs-body-xs); }
+
+/* ─────────────────────────────────────────
+   FORM AREA
+───────────────────────────────────────── */
+.form-area {
+  background: var(--bg);
+  padding: 64px 56px;
+}
+
+.form-area-header {
+  margin-bottom: 48px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.form-heading {
+  font-weight:700;
+  font-size:clamp(var(--fs-heading-min),3.5vw,var(--fs-heading-max));
+  letter-spacing:-1.5px; text-transform:uppercase;
+  color:var(--black); line-height:.95; margin-bottom:12px;
+}
+.form-heading em {
+  font-family:'Libre Baskerville',serif; font-style:italic;
+  font-weight:400; color:var(--main-color);
+}
+.form-intro { font-size:var(--fs-body-sm); color:var(--gray); line-height:1.75; }
+
+/* Progress steps */
+.form-steps {
+  display:flex; align-items:center; gap:0; margin-bottom:48px;
+}
+.step {
+  display:flex; align-items:center; gap:10px;
+  font-size:var(--fs-tag); letter-spacing:2px; text-transform:uppercase;
+  color:var(--gray-light); position:relative; padding:12px 0;
+}
+.step.active { color:var(--black); }
+.step.done   { color:var(--main-color); }
+.step-num {
+  width:28px; height:28px; border-radius:50%;
+  border:1px solid var(--gray-light); display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:600; flex-shrink:0;
+  transition:all .3s;
+}
+.step.active .step-num { border-color:var(--black); background:var(--black); color:var(--white); }
+.step.done   .step-num { border-color:var(--main-color); background:var(--main-color); color:var(--white); }
+.step-line { flex:1; height:1px; background:var(--gray-light); margin:0 16px; }
+.step.done + .step-line { background:var(--main-color); }
+
+/* ─── SECCIONES DEL FORM ─── */
+.form-block {
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--gray-light);
+}
+.form-block:last-of-type { border-bottom: none; margin-bottom: 0; }
+
+.block-title {
+  font-size:var(--fs-tag); letter-spacing:3px; text-transform:uppercase;
+  color:var(--gray); margin-bottom:28px;
+  display:flex; align-items:center; gap:12px;
+}
+.block-num {
+  width:22px; height:22px; border-radius:50%;
+  background:var(--black); color:var(--white);
+  font-size:9px; font-weight:700; display:flex; align-items:center; justify-content:center;
+}
+
+/* ─── FIELD STYLES ─── */
+.fields-grid { display:grid; gap:20px; }
+.fields-grid.cols-2 { grid-template-columns:1fr 1fr; }
+.fields-grid.cols-3 { grid-template-columns:1fr 1fr 1fr; }
+
+.field {
+  display:flex; flex-direction:column; gap:8px;
+  position:relative;
+}
+.field-label {
+  font-size:var(--fs-body-xs); font-weight:600; color:var(--black);
+  letter-spacing:.3px; display:flex; align-items:center; gap:4px;
+}
+.field-label .req { color:var(--main-color); font-weight:700; }
+.field-hint {
+  font-size:calc(var(--fs-tag) * 1.1); color:var(--gray);
+  line-height:1.5; margin-top:-4px;
+}
+
+.field-input, .field-select, .field-textarea {
+  width:100%; padding:12px 16px;
+  font-size:var(--fs-body-sm); font-family:inherit; color:var(--black);
+  background:var(--white); border:1px solid var(--gray-light);
+  border-radius:0; outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.field-input:hover, .field-select:hover, .field-textarea:hover { border-color:#aaa; }
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color:var(--black); box-shadow:0 0 0 1px var(--black);
+}
+.field-input.error, .field-select.error, .field-textarea.error {
+  border-color:var(--error); box-shadow:0 0 0 1px var(--error);
+}
+.field-input.valid, .field-select.valid, .field-textarea.valid {
+  border-color:var(--success);
+}
+.field-error-msg {
+  font-size:calc(var(--fs-tag) * 1.1); color:var(--error);
+  display:none; align-items:center; gap:4px;
+}
+.field-error-msg.show { display:flex; }
+
+.field-select {
+  appearance:none;
+  background-image:url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B6B67' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center; background-size:14px;
+  padding-right:40px; cursor:none;
+}
+.field-textarea { resize:vertical; min-height:110px; line-height:1.7; }
+
+/* Character counter */
+.char-counter {
+  font-size:calc(var(--fs-tag) * 1.0); color:var(--gray-light);
+  text-align:right; margin-top:-4px;
+}
+.char-counter.warn { color:var(--main-color); }
+
+/* ─── RADIO / CHECKBOX GROUPS ─── */
+.radio-group, .check-group {
+  display:flex; flex-direction:column; gap:10px; margin-top:4px;
+}
+.radio-group.inline, .check-group.inline {
+  flex-direction:row; flex-wrap:wrap; gap:10px;
+}
+
+.radio-opt, .check-opt {
+  display:flex; align-items:center; gap:12px;
+  padding:13px 18px; border:1px solid var(--gray-light);
+  cursor:none; transition:border-color .2s, background .2s;
+  user-select:none; position:relative;
+}
+.radio-opt:hover, .check-opt:hover { border-color:var(--black); }
+.radio-opt.selected, .check-opt.selected {
+  border-color:var(--black); background:var(--black);
+}
+.radio-opt.selected .opt-label,
+.check-opt.selected .opt-label { color:var(--white); }
+
+.radio-opt input, .check-opt input {
+  position:absolute; opacity:0; pointer-events:none;
+}
+
+.opt-indicator {
+  width:16px; height:16px; border:1.5px solid var(--gray-light);
+  flex-shrink:0; transition:all .2s; position:relative;
+}
+.radio-opt .opt-indicator { border-radius:50%; }
+.radio-opt.selected .opt-indicator { border-color:var(--main-color); background:var(--main-color); }
+.check-opt.selected .opt-indicator { border-color:var(--main-color); background:var(--main-color); }
+.check-opt.selected .opt-indicator::after {
+  content:''; position:absolute; top:2px; left:4px;
+  width:5px; height:8px; border:2px solid white;
+  border-top:none; border-left:none; transform:rotate(40deg);
+}
+
+.opt-label {
+  font-size:var(--fs-body-xs); color:var(--black); font-weight:500;
+  transition:color .2s;
+}
+.opt-sublabel {
+  font-size:calc(var(--fs-tag) * 1.05); color:var(--gray);
+  display:block; margin-top:1px; font-weight:400;
+  transition:color .2s;
+}
+.radio-opt.selected .opt-sublabel,
+.check-opt.selected .opt-sublabel { color:rgba(250,250,248,.55); }
+
+/* ─── UPLOAD FIELD ─── */
+.upload-area {
+  border:1.5px dashed var(--gray-light); padding:36px 24px;
+  text-align:center; transition:border-color .25s, background .25s;
+  cursor:none; position:relative;
+}
+.upload-area:hover, .upload-area.dragover {
+  border-color:var(--black); background:rgba(17,17,16,.02);
+}
+.upload-area input[type="file"] {
+  position:absolute; inset:0; opacity:0; cursor:none; width:100%; height:100%;
+}
+.upload-icon {
+  width:40px; height:40px; border:1px solid var(--gray-light);
+  display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+}
+.upload-label {
+  font-size:var(--fs-body-sm); font-weight:600; color:var(--black); margin-bottom:6px;
+}
+.upload-hint { font-size:var(--fs-tag); color:var(--gray); line-height:1.6; }
+.upload-preview {
+  display:none; align-items:center; gap:12px; margin-top:16px;
+  background:var(--bg); padding:12px 16px;
+  border:1px solid var(--gray-light);
+}
+.upload-preview.show { display:flex; color: var(--main-color); border: 1px solid var(--main-color);}
+.upload-file-name { font-size:var(--fs-body-xs); color:var(--black); font-weight:500; flex:1; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.upload-remove {
+  font-size:var(--fs-tag); color:var(--gray); background:none; border:none;
+  cursor:none; text-transform:uppercase; letter-spacing:1px; font-family:inherit;
+  transition:color .2s; padding:2px 6px;
+}
+.upload-remove:hover { color:var(--error); }
+
+/* ─── SLIDER ─── */
+.range-wrapper { padding-top:8px; }
+.range-labels { display:flex; justify-content:space-between; margin-bottom:8px; }
+.range-label { font-size:var(--fs-tag); color:var(--gray); }
+.range-value-display {
+  text-align:center; font-size:var(--fs-body-sm); font-weight:700;
+  color:var(--black); margin-bottom:10px;
+}
+input[type="range"] {
+  width:100%; height:2px; background:var(--gray-light);
+  border-radius:0; outline:none; cursor:none;
+  -webkit-appearance:none; appearance:none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:18px; height:18px;
+  background:var(--black); border-radius:50%; cursor:none;
+  border:2px solid var(--white); box-shadow:0 0 0 2px var(--black);
+}
+input[type="range"]::-moz-range-thumb {
+  width:18px; height:18px; background:var(--black);
+  border-radius:50%; border:2px solid var(--white);
+  box-shadow:0 0 0 2px var(--black); cursor:none;
+}
+
+/* ─── CONSENT ─── */
+.consent-block {
+  display:flex; gap:14px; align-items:flex-start;
+  padding:20px; border:1px solid var(--gray-light); margin-top:8px;
+  transition:border-color .25s;
+}
+.consent-block:hover { border-color:var(--black); }
+.consent-checkbox {
+  width:18px; height:18px; border:1.5px solid var(--gray-light);
+  flex-shrink:0; margin-top:2px; cursor:none;
+  position:relative; transition:all .2s;
+}
+.consent-checkbox.checked {
+  background:var(--black); border-color:var(--black);
+}
+.consent-checkbox.checked::after {
+  content:''; position:absolute; top:2px; left:5px;
+  width:5px; height:9px; border:2px solid white;
+  border-top:none; border-left:none; transform:rotate(40deg);
+}
+.consent-text { font-size:var(--fs-body-xs); line-height:1.75; color:var(--gray); }
+.consent-text a { color:var(--black); font-weight:500; }
+
+/* ─── SUBMIT AREA ─── */
+.submit-area {
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:40px; margin-top:40px;
+  border-top:1px solid var(--gray-light);
+  flex-wrap:wrap; gap:20px;
+}
+.submit-note {
+  font-size:var(--fs-body-xs); color:var(--gray); line-height:1.7; max-width:320px;
+}
+.submit-note strong { color:var(--black); }
+
+.btn-submit {
+  display:inline-flex; align-items:center; gap:12px;
+  background:var(--black); color:var(--white);
+  padding:16px 40px; border:none; border-radius:0;
+  font-family:inherit; font-size:var(--fs-label);
+  letter-spacing:3px; text-transform:uppercase; font-weight:600;
+  cursor:none; transition:background .25s, transform .2s;
+  position:relative; overflow:hidden;
+}
+.btn-submit::before {
+  content:''; position:absolute; inset:0;
+  background:var(--main-color); transform:translateX(-101%);
+  transition:transform .4s ease;
+}
+.btn-submit:hover::before { transform:translateX(0); }
+.btn-submit:hover { transform:translateY(-2px); }
+.btn-submit span, .btn-submit svg { position:relative; z-index:1; }
+.btn-submit:disabled { opacity:.5; pointer-events:none; }
+
+/* ─── SUCCESS STATE ─── */
+.success-screen {
+  display:none; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:80px 48px; min-height:400px;
+}
+.success-screen.show { display:flex; }
+.success-icon {
+  width:64px; height:64px; border:1px solid var(--black);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  margin-bottom:32px;
+}
+.success-title {
+  font-weight:700; font-size:clamp(var(--fs-heading-min),3vw,var(--fs-heading-max));
+  letter-spacing:-1px; text-transform:uppercase; color:var(--black); margin-bottom:16px;
+}
+.success-body { font-size:var(--fs-body-sm); color:var(--gray); line-height:1.8; max-width:400px; margin-bottom:36px; }
+.btn-back {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:12px 28px; border:1px solid var(--gray-light);
+  font-size:var(--fs-label); letter-spacing:2px; text-transform:uppercase;
+  color:var(--black); text-decoration:none; font-weight:500;
+  transition:all .25s;
+}
+.btn-back:hover { border-color:var(--black); background:var(--black); color:var(--white); }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+.page-footer {
+  background:var(--bg); padding:36px 48px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:1px solid var(--gray-light);
+}
+.footer-logo { font-weight:700; font-size:calc(var(--fs-nav)*1.1); letter-spacing:4px; text-transform:uppercase; color:var(--black); text-decoration:none; }
+.footer-copy { font-size:calc(var(--fs-tag)*1.1); color:var(--gray); }
+.footer-links { display:flex; gap:24px; list-style:none; }
+.footer-links a { font-size:var(--fs-tag); letter-spacing:2px; text-transform:uppercase; text-decoration:none; color:var(--gray); transition:color .25s; }
+.footer-links a:hover { color:var(--black); }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .jobs-layout { grid-template-columns: 1fr; }
+  .sidebar { position:static; border-right:none; border-bottom:1px solid var(--gray-light); padding:48px 32px; }
+  .form-area { padding:48px 32px; }
+  .page-hero { padding:140px 32px 64px; }
+}
+@media (max-width: 768px) {
+  :root { --scale: 1.06; }
+  nav { padding:18px 24px; }
+  .page-hero { padding:120px 24px 56px; }
+  .sidebar, .form-area { padding:40px 24px; }
+  .fields-grid.cols-2, .fields-grid.cols-3 { grid-template-columns:1fr; }
+  .form-steps { display:none; }
+  .submit-area { flex-direction:column; align-items:flex-start; }
+  .btn-submit { width:100%; justify-content:center; }
+  .hero-badges { gap:8px; }
+  .radio-group.inline { flex-direction:column; }
+  .page-footer { flex-direction:column; gap:16px; text-align:center; }
+  .footer-links { justify-content:center; flex-wrap:wrap; }
+}
+@media (max-width: 480px) {
+  :root { --scale: 1; }
+  .page-hero { padding:100px 20px 48px; }
+  .sidebar, .form-area { padding:32px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav id="nav">
+  <a href="../../../index.html" class="nav-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    ONYX </a>
+  <a href="../../../index.html#convocatorias" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Volver a convocatorias
+  </a>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="s-tag">Formulario de aplicación</div>
+    <h1 class="page-title">
+      Haz parte del equipo
+      <em>que está cambiando las reglas.</em>
+    </h1>
+    <p class="page-subtitle">
+      Completa el formulario con tus datos. Toda la información es confidencial y solo será usada para evaluar tu perfil. Te contactaremos en menos de 48 horas.
+    </p>
+    <div class="hero-badges">
+      <div class="hero-badge">Modelos Webcam</div>
+      <div class="hero-badge">Monitores de Studio</div>
+      <div class="hero-badge">Proceso 3–5 días</div>
+      <div class="hero-badge">100% confidencial</div>
+    </div>
+  </div>
+</section>
+
+<div class="jobs-layout">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Perfiles disponibles</div>
+      <ul class="info-list">
+        <li class="info-item">
+          <div class="info-dot"></div>
+          <div>
+            <strong>Modelo Webcam</strong>
+            Mayor de 18 · Cualquier experiencia
+          </div>
+        </li>
+        <li class="info-item">
+          <div class="info-dot"></div>
+          <div>
+            <strong>Monitor de Studio</strong>
+            Técnico · Turnos rotativos
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Requisitos mínimos</div>
+      <ul class="req-list">
+        <li class="req-item">Mayor de 18 años con documento de identidad vigente</li>
+        <li class="req-item">Disponibilidad mínima de 4 horas diarias</li>
+        <li class="req-item">Actitud positiva y responsabilidad</li>
+        <li class="req-item">Acceso a internet (para modelos remotos)</li>
+        <li class="req-item">No se requiere experiencia previa</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">El proceso</div>
+      <ul class="info-list">
+        <li class="info-item">
+          <div class="info-dot"></div>
+          <div><strong>Día 1</strong>Revisamos tu formulario</div>
+        </li>
+        <li class="info-item">
+          <div class="info-dot"></div>
+          <div><strong>Día 2–3</strong>Entrevista por video o en sede</div>
+        </li>
+        <li class="info-item">
+          <div class="info-dot"></div>
+          <div><strong>Día 4–5</strong>Firma de contrato y onboarding</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-note">
+        <strong>¿Tienes dudas?</strong>
+        Escríbenos por WhatsApp al +57 300 000 00 00 o al correo info@onyxstudio.com antes de enviar tu aplicación.
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="form-area">
+
+    <div class="form-steps">
+      <div class="step active" id="step1-indicator">
+        <div class="step-num">1</div>
+        Datos personales
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step2-indicator">
+        <div class="step-num">2</div>
+        Perfil & disponibilidad
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step3-indicator">
+        <div class="step-num">3</div>
+        Extras & envío
+      </div>
+    </div>
+
+    <div class="form-area-header">
+      <h2 class="form-heading">
+        Tu aplicación,<br>
+        <em>en minutos.</em>
+      </h2>
+      <p class="form-intro">Todos los campos marcados con <span style="color:var(--main-color)">*</span> son obligatorios. Tu información es 100% confidencial.</p>
+    </div>
+
+    <form id="jobForm" action="#" method="POST" novalidate>
+
+      <div class="form-block">
+        <div class="block-title"><div class="block-num">1</div>Datos personales</div>
+
+        <div class="fields-grid cols-2">
+          <div class="field">
+            <label class="field-label" for="nombre">Nombre <span class="req">*</span></label>
+            <input type="text" id="nombre" name="nombre" class="field-input" placeholder="Tu nombre" required autocomplete="given-name">
+            <div class="field-error-msg" id="nombre-error">⚠ Ingresa tu nombre</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="apellido">Apellido <span class="req">*</span></label>
+            <input type="text" id="apellido" name="apellido" class="field-input" placeholder="Tu apellido" required autocomplete="family-name">
+            <div class="field-error-msg" id="apellido-error">⚠ Ingresa tu apellido</div>
+          </div>
+        </div>
+
+        <div class="fields-grid cols-2" style="margin-top:20px">
+          <div class="field">
+            <label class="field-label" for="edad">Edad <span class="req">*</span></label>
+            <input type="number" id="edad" name="edad" class="field-input" placeholder="Ej: 23" min="18" max="60" required>
+            <div class="field-error-msg" id="edad-error">⚠ Debes tener mínimo 18 años</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="genero">Género</label>
+            <select id="genero" name="genero" class="field-select">
+              <option value="" disabled selected>Selecciona</option>
+              <option>Femenino</option>
+              <option>Masculino</option>
+              <option>No binario</option>
+              <option>Prefiero no decir</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fields-grid cols-2" style="margin-top:20px">
+          <div class="field">
+            <label class="field-label" for="documento">N.º de documento <span class="req">*</span></label>
+            <input type="text" id="documento" name="documento" class="field-input" placeholder="Cédula o pasaporte" required>
+            <div class="field-error-msg" id="documento-error">⚠ Ingresa tu número de documento</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="tipo_doc">Tipo de documento <span class="req">*</span></label>
+            <select id="tipo_doc" name="tipo_doc" class="field-select" required>
+              <option value="" disabled selected>Selecciona</option>
+              <option>Cédula de ciudadanía</option>
+              <option>Cédula de extranjería</option>
+              <option>Pasaporte</option>
+              <option>Tarjeta de identidad</option>
+            </select>
+            <div class="field-error-msg" id="tipo_doc-error">⚠ Selecciona el tipo de documento</div>
+          </div>
+        </div>
+
+        <div class="fields-grid cols-2" style="margin-top:20px">
+          <div class="field">
+            <label class="field-label" for="ciudad">Ciudad de residencia <span class="req">*</span></label>
+            <input type="text" id="ciudad" name="ciudad" class="field-input" placeholder="Ej: Bogotá" required autocomplete="address-level2">
+            <div class="field-error-msg" id="ciudad-error">⚠ Ingresa tu ciudad</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pais">País <span class="req">*</span></label>
+            <select id="pais" name="pais" class="field-select" required>
+              <option value="" disabled selected>Selecciona</option>
+              <option>Colombia</option>
+              <option>Venezuela</option>
+              <option>México</option>
+              <option>Perú</option>
+              <option>Argentina</option>
+              <option>Chile</option>
+              <option>Ecuador</option>
+              <option>Otro</option>
+            </select>
+            <div class="field-error-msg" id="pais-error">⚠ Selecciona tu país</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-title"><div class="block-num">2</div>Información de contacto</div>
+
+        <div class="fields-grid cols-2">
+          <div class="field">
+            <label class="field-label" for="whatsapp">WhatsApp <span class="req">*</span></label>
+            <span class="field-hint">Incluye el código de país</span>
+            <input type="tel" id="whatsapp" name="whatsapp" class="field-input" placeholder="+57 300 000 00 00" required autocomplete="tel">
+            <div class="field-error-msg" id="whatsapp-error">⚠ Ingresa un número válido</div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="telefono_alt">Teléfono alternativo</label>
+            <span class="field-hint">Opcional</span>
+            <input type="tel" id="telefono_alt" name="telefono_alt" class="field-input" placeholder="+57 300 000 00 00" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="fields-grid" style="margin-top:20px">
+          <div class="field">
+            <label class="field-label" for="email">Correo electrónico <span class="req">*</span></label>
+            <input type="email" id="email" name="email" class="field-input" placeholder="tucorreo@ejemplo.com" required autocomplete="email">
+            <div class="field-error-msg" id="email-error">⚠ Ingresa un correo válido</div>
+          </div>
+        </div>
+
+        <div class="fields-grid" style="margin-top:20px">
+          <div class="field">
+            <label class="field-label" for="redes">Usuario de Instagram / TikTok</label>
+            <span class="field-hint">Opcional — nos ayuda a conocerte mejor</span>
+            <input type="text" id="redes" name="redes" class="field-input" placeholder="@tuusuario">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-title"><div class="block-num">3</div>Perfil de interés</div>
+
+        <div class="field">
+          <label class="field-label">¿A qué perfil estás aplicando? <span class="req">*</span></label>
+          <div class="radio-group" id="perfil-group">
+            <label class="radio-opt">
+              <input type="radio" name="perfil" value="modelo" required>
+              <div class="opt-indicator"></div>
+              <div>
+                <span class="opt-label">Modelo Webcam</span>
+                <span class="opt-sublabel">Trabajo frente a cámara · En sede o remoto</span>
+              </div>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="perfil" value="monitor">
+              <div class="opt-indicator"></div>
+              <div>
+                <span class="opt-label">Monitor de Studio</span>
+                <span class="opt-sublabel">Soporte técnico y operativo · Presencial</span>
+              </div>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="perfil" value="ambos">
+              <div class="opt-indicator"></div>
+              <div>
+                <span class="opt-label">Ambos perfiles</span>
+                <span class="opt-sublabel">Me interesa conocer las dos opciones</span>
+              </div>
+            </label>
+          </div>
+          <div class="field-error-msg" id="perfil-error">⚠ Selecciona al menos un perfil</div>
+        </div>
+
+        <div class="field" style="margin-top:28px">
+          <label class="field-label">Modalidad de trabajo preferida <span class="req">*</span></label>
+          <div class="radio-group inline" id="modalidad-group">
+            <label class="radio-opt">
+              <input type="radio" name="modalidad" value="presencial" required>
+              <div class="opt-indicator"></div>
+              <span class="opt-label">En sede</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="modalidad" value="remoto">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Remoto</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="modalidad" value="hibrido">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Híbrido</span>
+            </label>
+          </div>
+          <div class="field-error-msg" id="modalidad-error">⚠ Selecciona una modalidad</div>
+        </div>
+
+        <div class="field" style="margin-top:28px">
+          <label class="field-label">Sede de preferencia <span class="req">*</span></label>
+          <select id="sede" name="sede" class="field-select" required>
+            <option value="" disabled selected>Selecciona una sede</option>
+            <option>Sede Norte</option>
+            <option>Sede Centro</option>
+            <option>Sede Sur</option>
+            <option>No tengo preferencia</option>
+            <option>Solo trabajo remoto</option>
+          </select>
+          <div class="field-error-msg" id="sede-error">⚠ Selecciona una sede</div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-title"><div class="block-num">4</div>Disponibilidad</div>
+
+        <div class="field">
+          <label class="field-label">¿Qué días puedes trabajar? <span class="req">*</span></label>
+          <div class="check-group inline" id="dias-group">
+            <label class="check-opt">
+              <input type="checkbox" name="dias[]" value="lunes">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Lunes</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="dias[]" value="martes">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Martes</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="dias[]" value="miercoles">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Miércoles</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="dias[]" value="jueves">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Jueves</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="dias[]" value="viernes">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Viernes</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="dias[]" value="sabado">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Sábado</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="dias[]" value="domingo">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Domingo</span>
+            </label>
+          </div>
+          <div class="field-error-msg" id="dias-error">⚠ Selecciona al menos un día</div>
+        </div>
+
+        <div class="field" style="margin-top:28px">
+          <label class="field-label">Franja horaria preferida <span class="req">*</span></label>
+          <div class="check-group inline" id="horario-group">
+            <label class="check-opt">
+              <input type="checkbox" name="horario[]" value="manana">
+              <div class="opt-indicator"></div>
+              <div>
+                <span class="opt-label">Mañana</span>
+                <span class="opt-sublabel">8am – 12pm</span>
+              </div>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="horario[]" value="tarde">
+              <div class="opt-indicator"></div>
+              <div>
+                <span class="opt-label">Tarde</span>
+                <span class="opt-sublabel">12pm – 6pm</span>
+              </div>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="horario[]" value="noche">
+              <div class="opt-indicator"></div>
+              <div>
+                <span class="opt-label">Noche</span>
+                <span class="opt-sublabel">6pm – 11pm</span>
+              </div>
+            </label>
+          </div>
+          <div class="field-error-msg" id="horario-error">⚠ Selecciona al menos una franja</div>
+        </div>
+
+        <div class="field" style="margin-top:28px">
+          <label class="field-label">Horas disponibles por día: <span id="horas-val" style="color:var(--main-color)">4 horas</span></label>
+          <div class="range-wrapper">
+            <div class="range-labels">
+              <span class="range-label">2h mín</span>
+              <span class="range-label">12h máx</span>
+            </div>
+            <input type="range" id="horas" name="horas" min="2" max="12" value="4" step="1"
+              oninput="document.getElementById('horas-val').textContent = this.value + (this.value==1?' hora':' horas')">
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:28px">
+          <label class="field-label" for="inicio">¿Cuándo puedes empezar? <span class="req">*</span></label>
+          <select id="inicio" name="inicio" class="field-select" required>
+            <option value="" disabled selected>Selecciona</option>
+            <option>De inmediato</option>
+            <option>En 1 semana</option>
+            <option>En 2 semanas</option>
+            <option>En 1 mes</option>
+            <option>Más de 1 mes</option>
+          </select>
+          <div class="field-error-msg" id="inicio-error">⚠ Indica cuándo puedes empezar</div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-title"><div class="block-num">5</div>Experiencia & habilidades</div>
+
+        <div class="field">
+          <label class="field-label">¿Tienes experiencia previa en este tipo de trabajo?</label>
+          <div class="radio-group inline" id="experiencia-group">
+            <label class="radio-opt">
+              <input type="radio" name="experiencia" value="si">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Sí, tengo experiencia</span>
+            </label>
+            <label class="radio-opt">
+              <input type="radio" name="experiencia" value="no">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">No, es mi primera vez</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:28px">
+          <label class="field-label" for="sobre_ti">Cuéntanos sobre ti <span class="req">*</span></label>
+          <span class="field-hint">¿Por qué quieres trabajar con nosotros? ¿Qué te motiva? (min. 80 caracteres)</span>
+          <textarea id="sobre_ti" name="sobre_ti" class="field-textarea" placeholder="Cuéntanos sobre tus motivaciones, expectativas y cualquier cosa que consideres relevante..." required minlength="80" oninput="updateCharCount(this,'sobre_ti-counter',300)"></textarea>
+          <div class="char-counter" id="sobre_ti-counter">0 / 300</div>
+          <div class="field-error-msg" id="sobre_ti-error">⚠ Escribe al menos 80 caracteres</div>
+        </div>
+
+        <div class="field" style="margin-top:20px">
+          <label class="field-label" for="habilidades">Habilidades o cualidades destacadas</label>
+          <span class="field-hint">Opcional — ej: buena comunicación, proactividad, idiomas, etc.</span>
+          <textarea id="habilidades" name="habilidades" class="field-textarea" style="min-height:80px" placeholder="Ej: Hablo inglés intermedio, tengo buena presencia en cámara, soy muy responsable..." oninput="updateCharCount(this,'habilidades-counter',200)"></textarea>
+          <div class="char-counter" id="habilidades-counter">0 / 200</div>
+        </div>
+
+        <div class="field" style="margin-top:20px">
+          <label class="field-label">¿Cómo te enteraste de nosotros? <span class="req">*</span></label>
+          <div class="check-group inline" id="referido-group">
+            <label class="check-opt">
+              <input type="checkbox" name="referido[]" value="instagram">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Instagram</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="referido[]" value="tiktok">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">TikTok</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="referido[]" value="amigo">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Un amigo/a</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="referido[]" value="google">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Google</span>
+            </label>
+            <label class="check-opt">
+              <input type="checkbox" name="referido[]" value="otro">
+              <div class="opt-indicator"></div>
+              <span class="opt-label">Otro</span>
+            </label>
+          </div>
+          <div class="field-error-msg" id="referido-error">⚠ Selecciona al menos una opción</div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-title"><div class="block-num">6</div>Documentos</div>
+
+        <div class="field">
+          <label class="field-label">Foto de tu documento de identidad <span class="req">*</span></label>
+          <span class="field-hint">JPG, PNG o PDF · Máximo 5 MB · Ambos lados si aplica</span>
+          <div class="upload-area" id="doc-upload" ondragover="handleDrag(event,this)" ondragleave="handleDragLeave(event,this)" ondrop="handleDrop(event,this,'doc-preview','doc-name')">
+            <input type="file" name="documento_foto" id="doc-file" accept=".jpg,.jpeg,.png,.pdf" onchange="showPreview(this,'doc-preview','doc-name')">
+            <div class="upload-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="upload-label">Sube tu documento</div>
+            <div class="upload-hint">Arrastra aquí o haz clic para seleccionar</div>
+          </div>
+          <div class="upload-preview" id="doc-preview">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="upload-file-name" id="doc-name"></span>
+            <button type="button" class="upload-remove" onclick="removeFile('doc-file','doc-preview','doc-name')">Quitar</button>
+          </div>
+          <div class="field-error-msg" id="doc-error">⚠ Sube una foto de tu documento</div>
+        </div>
+
+        <div class="field" style="margin-top:28px">
+          <label class="field-label">Foto de perfil reciente <span class="req">*</span></label>
+          <span class="field-hint">JPG o PNG · Máximo 5 MB · Fondo claro preferiblemente</span>
+          <div class="upload-area" id="foto-upload" ondragover="handleDrag(event,this)" ondragleave="handleDragLeave(event,this)" ondrop="handleDrop(event,this,'foto-preview','foto-name')">
+            <input type="file" name="foto_perfil" id="foto-file" accept=".jpg,.jpeg,.png" onchange="showPreview(this,'foto-preview','foto-name')">
+            <div class="upload-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="upload-label">Sube tu foto de perfil</div>
+            <div class="upload-hint">Arrastra aquí o haz clic para seleccionar</div>
+          </div>
+          <div class="upload-preview" id="foto-preview">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="upload-file-name" id="foto-name"></span>
+            <button type="button" class="upload-remove" onclick="removeFile('foto-file','foto-preview','foto-name')">Quitar</button>
+          </div>
+          <div class="field-error-msg" id="foto-error">⚠ Sube una foto de perfil</div>
+        </div>
+
+        <div class="field" style="margin-top:28px">
+          <label class="field-label">Hoja de vida / CV</label>
+          <span class="field-hint">Opcional · PDF, DOC o DOCX · Máximo 5 MB</span>
+          <div class="upload-area" ondragover="handleDrag(event,this)" ondragleave="handleDragLeave(event,this)" ondrop="handleDrop(event,this,'cv-preview','cv-name')">
+            <input type="file" name="cv" id="cv-file" accept=".pdf,.doc,.docx" onchange="showPreview(this,'cv-preview','cv-name')">
+            <div class="upload-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="upload-label">Sube tu CV (opcional)</div>
+            <div class="upload-hint">Arrastra aquí o haz clic para seleccionar</div>
+          </div>
+          <div class="upload-preview" id="cv-preview">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="upload-file-name" id="cv-name"></span>
+            <button type="button" class="upload-remove" onclick="removeFile('cv-file','cv-preview','cv-name')">Quitar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <div class="block-title"><div class="block-num">7</div>Consentimiento & envío</div>
+
+        <div class="field">
+          <div class="consent-block" onclick="toggleConsent('consent1')">
+            <div class="consent-checkbox" id="consent1"></div>
+            <p class="consent-text">
+              Acepto que ONYX Studio procese mis datos personales para evaluar mi aplicación, de acuerdo con la
+              <a href="#">Política de Privacidad</a>. Entiendo que mis datos no serán compartidos con terceros y que puedo solicitar su eliminación en cualquier momento.
+              <span class="req" style="color:var(--main-color)">*</span>
+            </p>
+          </div>
+          <div class="field-error-msg" id="consent1-error">⚠ Debes aceptar para continuar</div>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <div class="consent-block" onclick="toggleConsent('consent2')">
+            <div class="consent-checkbox" id="consent2"></div>
+            <p class="consent-text">
+              Declaro que toda la información proporcionada es verídica y autorizo a ONYX Studio a verificar mis datos si lo considera necesario.
+              <span class="req" style="color:var(--main-color)">*</span>
+            </p>
+          </div>
+          <div class="field-error-msg" id="consent2-error">⚠ Debes aceptar para continuar</div>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <div class="consent-block" onclick="toggleConsent('consent3')">
+            <div class="consent-checkbox" id="consent3"></div>
+            <p class="consent-text">
+              Me gustaría recibir información sobre futuras convocatorias y novedades de ONYX Studio por WhatsApp o correo electrónico. (Opcional)
+            </p>
+          </div>
+        </div>
+
+        <div class="submit-area">
+          <p class="submit-note">
+            <strong>Tiempo de respuesta:</strong> Revisamos todas las aplicaciones en menos de 48 horas hábiles. Te contactaremos por WhatsApp al número que ingresaste.
+          </p>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span>Enviar mi aplicación</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 class="success-title">¡Aplicación enviada!</h2>
+      <p class="success-body">
+        Recibimos tu información. Nuestro equipo la revisará y te contactará por WhatsApp en menos de 48 horas hábiles. ¡Gracias por querer ser parte de ONYX!
+      </p>
+      <a href="../../../index.html" class="btn-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Volver al inicio
+      </a>
+    </div>
+
+  </main>
+</div>
+
+<footer class="page-footer">
+  <a href="../../index.html" class="footer-logo">ONYX</a>
+  <p class="footer-copy">© 2026 Onyx Studio S.A.S. Todos los derechos reservados.</p>
+  <ul class="footer-links">
+    <li><a href="#">Privacidad</a></li>
+    <li><a href="#">Términos</a></li>
+    <li><a href="../../index.html#contacto">Contacto</a></li>
+  </ul>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cur = document.getElementById('cur');
+const ring = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+(function loop(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,label,.consent-block').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovered'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovered'));
+});
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>60);
+},{passive:true});
+
+/* ── RADIO / CHECK LISTENERS (NATIVO) ── */
+
+// Manejador para los Radio Buttons (Perfil, Modalidad, Experiencia)
+document.querySelectorAll('.radio-opt input[type="radio"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    // Quitamos la clase 'selected' de todas las opciones del mismo grupo
+    document.querySelectorAll(`input[name="${this.name}"]`).forEach(i => {
+      i.closest('.radio-opt').classList.remove('selected');
+    });
+    // Añadimos 'selected' a la opción que acaba de ser activada
+    if(this.checked) {
+      this.closest('.radio-opt').classList.add('selected');
+      clearError(this.name + '-error');
+    }
+  });
+});
+
+// Manejador para los Checkboxes (Días, Horario, Referido)
+document.querySelectorAll('.check-opt input[type="checkbox"]').forEach(checkbox => {
+  checkbox.addEventListener('change', function() {
+    // Sincronizamos la clase 'selected' con el estado real del checkbox
+    this.closest('.check-opt').classList.toggle('selected', this.checked);
+    
+    // Limpiamos el mensaje de error correspondiente (removiendo los corchetes del nombre)
+    const groupName = this.name.replace('[]', '');
+    clearError(groupName + '-error');
+  });
+});
+
+/* ── CONSENT ── */
+function toggleConsent(id){
+  const box = document.getElementById(id);
+  box.classList.toggle('checked');
+  clearError(id+'-error');
+}
+
+/* ── CHARACTER COUNTER ── */
+function updateCharCount(el,counterId,max){
+  const n = el.value.length;
+  const counter = document.getElementById(counterId);
+  counter.textContent = n+' / '+max;
+  counter.classList.toggle('warn', n > max*0.85);
+}
+
+/* ── FILE UPLOAD ── */
+function showPreview(input, previewId, nameId){
+  const f = input.files[0];
+  if(!f) return;
+  document.getElementById(nameId).textContent = f.name;
+  document.getElementById(previewId).classList.add('show');
+}
+function removeFile(inputId, previewId, nameId){
+  document.getElementById(inputId).value='';
+  document.getElementById(previewId).classList.remove('show');
+  document.getElementById(nameId).textContent='';
+}
+function handleDrag(e,area){ e.preventDefault(); area.classList.add('dragover'); }
+function handleDragLeave(e,area){ area.classList.remove('dragover'); }
+function handleDrop(e,area,previewId,nameId){
+  e.preventDefault(); area.classList.remove('dragover');
+  const f = e.dataTransfer.files[0]; if(!f) return;
+  const input = area.querySelector('input[type="file"]');
+  // Simular asignación (no se puede asignar directamente por seguridad)
+  document.getElementById(nameId).textContent = f.name;
+  document.getElementById(previewId).classList.add('show');
+}
+
+/* ── ERROR HELPERS ── */
+function showError(id){ document.getElementById(id)?.classList.add('show'); }
+function clearError(id){ document.getElementById(id)?.classList.remove('show'); }
+function markField(id,valid){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('error',!valid);
+  el.classList.toggle('valid',valid);
+}
+
+/* ── VALIDACIÓN ── */
+function validateForm(){
+  let ok = true;
+
+  // Nombre
+  const nombre = document.getElementById('nombre').value.trim();
+  markField('nombre',nombre.length>1);
+  if(!nombre){ showError('nombre-error'); ok=false; } else clearError('nombre-error');
+
+  // Apellido
+  const apellido = document.getElementById('apellido').value.trim();
+  markField('apellido',apellido.length>1);
+  if(!apellido){ showError('apellido-error'); ok=false; } else clearError('apellido-error');
+
+  // Edad
+  const edad = parseInt(document.getElementById('edad').value);
+  markField('edad',edad>=18);
+  if(!edad||edad<18){ showError('edad-error'); ok=false; } else clearError('edad-error');
+
+  // Documento
+  const doc = document.getElementById('documento').value.trim();
+  markField('documento',doc.length>4);
+  if(!doc){ showError('documento-error'); ok=false; } else clearError('documento-error');
+
+  // Tipo doc
+  const tipoDoc = document.getElementById('tipo_doc').value;
+  if(!tipoDoc){ showError('tipo_doc-error'); ok=false; } else clearError('tipo_doc-error');
+
+  // Ciudad
+  const ciudad = document.getElementById('ciudad').value.trim();
+  markField('ciudad',ciudad.length>2);
+  if(!ciudad){ showError('ciudad-error'); ok=false; } else clearError('ciudad-error');
+
+  // País
+  const pais = document.getElementById('pais').value;
+  if(!pais){ showError('pais-error'); ok=false; } else clearError('pais-error');
+
+  // WhatsApp
+  const wa = document.getElementById('whatsapp').value.trim();
+  markField('whatsapp',wa.length>6);
+  if(!wa){ showError('whatsapp-error'); ok=false; } else clearError('whatsapp-error');
+
+  // Email
+  const email = document.getElementById('email').value.trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  markField('email',emailOk);
+  if(!emailOk){ showError('email-error'); ok=false; } else clearError('email-error');
+
+  // Perfil (radio)
+  const perfil = document.querySelector('input[name="perfil"]:checked');
+  if(!perfil){ showError('perfil-error'); ok=false; } else clearError('perfil-error');
+
+  // Modalidad (radio)
+  const modalidad = document.querySelector('input[name="modalidad"]:checked');
+  if(!modalidad){ showError('modalidad-error'); ok=false; } else clearError('modalidad-error');
+
+  // Sede
+  const sede = document.getElementById('sede').value;
+  if(!sede){ showError('sede-error'); ok=false; } else clearError('sede-error');
+
+  // Días (al menos 1 checkbox)
+  const dias = document.querySelectorAll('input[name="dias[]"]:checked');
+  if(!dias.length){ showError('dias-error'); ok=false; } else clearError('dias-error');
+
+  // Horario (al menos 1)
+  const horario = document.querySelectorAll('input[name="horario[]"]:checked');
+  if(!horario.length){ showError('horario-error'); ok=false; } else clearError('horario-error');
+
+  // Inicio
+  const inicio = document.getElementById('inicio').value;
+  if(!inicio){ showError('inicio-error'); ok=false; } else clearError('inicio-error');
+
+  // Sobre ti
+  const sobreTi = document.getElementById('sobre_ti').value.trim();
+  markField('sobre_ti',sobreTi.length>=80);
+  if(sobreTi.length<80){ showError('sobre_ti-error'); ok=false; } else clearError('sobre_ti-error');
+
+  // Referido (al menos 1)
+  const ref = document.querySelectorAll('input[name="referido[]"]:checked');
+  if(!ref.length){ showError('referido-error'); ok=false; } else clearError('referido-error');
+
+  // Foto documento (requerido)
+  const docFile = document.getElementById('doc-file');
+  if(!docFile.files.length && !document.getElementById('doc-name').textContent){
+    showError('doc-error'); ok=false;
+  } else clearError('doc-error');
+
+  // Foto perfil (requerido)
+  const fotoFile = document.getElementById('foto-file');
+  if(!fotoFile.files.length && !document.getElementById('foto-name').textContent){
+    showError('foto-error'); ok=false;
+  } else clearError('foto-error');
+
+  // Consents obligatorios
+  const c1 = document.getElementById('consent1').classList.contains('checked');
+  const c2 = document.getElementById('consent2').classList.contains('checked');
+  if(!c1){ showError('consent1-error'); ok=false; } else clearError('consent1-error');
+  if(!c2){ showError('consent2-error'); ok=false; } else clearError('consent2-error');
+
+  return ok;
+}
+
+/* ── SUBMIT ── */
+document.getElementById('jobForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!validateForm()){
+    // Scroll al primer error
+    const firstErr = document.querySelector('.field-error-msg.show');
+    if(firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.querySelector('span').textContent = 'Enviando…';
+
+  // PLANTILLA: aquí conectas con tu backend real (fetch, FormData, etc.)
+  // Por ahora simulamos éxito tras 1.5s
+  setTimeout(()=>{
+    document.getElementById('jobForm').style.display = 'none';
+    document.getElementById('successScreen').classList.add('show');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }, 1500);
+});
+
+/* ── REAL-TIME VALIDATION ── */
+['nombre','apellido','ciudad','whatsapp','email','sobre_ti'].forEach(id=>{
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.addEventListener('blur',()=>{
+    if(id==='email'){
+      markField(id,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+    } else if(id==='sobre_ti'){
+      markField(id, el.value.trim().length>=80);
+    } else {
+      markField(id, el.value.trim().length>1);
+    }
+  });
+});
+
+/* ── GSAP ENTRADA (si está cargado) ── */
+window.addEventListener('load',()=>{
+  if(typeof gsap === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.page-hero-inner > *',{
+    y:30, opacity:0, duration:0.8, stagger:0.12, ease:'power2.out', delay:0.2
+  });
+  gsap.from('.sidebar-section',{
+    y:24, opacity:0, duration:0.6, stagger:0.1, ease:'power2.out',
+    scrollTrigger:{ trigger:'.sidebar', start:'top 85%' }
+  });
+  gsap.from('.form-block',{
+    y:28, opacity:0, duration:0.65, stagger:0.08, ease:'power2.out',
+    scrollTrigger:{ trigger:'.form-area', start:'top 85%' }
+  });
+});
+</script>
+</body>
+</html>
