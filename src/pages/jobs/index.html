@@ -46,29 +46,10 @@ body {
   font-family: 'Familjen Grotesk', sans-serif;
   font-weight: 400;
   overflow-x: hidden;
-  cursor: none;
 }
 
 span.important { color: var(--main-color); }
 
-/* ─────────────────────────────────────────
-   CURSOR
-───────────────────────────────────────── */
-.cur {
-  position:fixed; width:8px; height:8px;
-  background:var(--main-color); border-radius:50%;
-  pointer-events:none; z-index:9999;
-  transform:translate(-50%,-50%);
-}
-.cur-ring {
-  position:fixed; width:32px; height:32px;
-  border:1px solid var(--main-color); border-radius:50%;
-  pointer-events:none; z-index:9998;
-  transform:translate(-50%,-50%);
-  transition:width .35s, height .35s;
-}
-body.hovered .cur  { width:12px; height:12px; }
-body.hovered .cur-ring { width:52px; height:52px; }
 
 /* ─────────────────────────────────────────
    NAV
@@ -1177,23 +1158,7 @@ input[type="range"]::-moz-range-thumb {
 </footer>
 
 <script>
-/* ── CURSOR ── */
-const cur = document.getElementById('cur');
-const ring = document.getElementById('curRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX; my=e.clientY;
-  cur.style.left=mx+'px'; cur.style.top=my+'px';
-});
-(function loop(){
-  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
-  ring.style.left=rx+'px'; ring.style.top=ry+'px';
-  requestAnimationFrame(loop);
-})();
-document.querySelectorAll('a,button,label,.consent-block').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('hovered'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovered'));
-});
+
 
 /* ── NAV SCROLL ── */
 window.addEventListener('scroll',()=>{
